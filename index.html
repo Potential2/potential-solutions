@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!--
+====================================================================
+  POTENTIAL SOLUTIONS — UMBRELLA SITE
+====================================================================
+  CHANGELOG
+  v1.0 — 2026-12-16 — First build, on the owner's word the same day:
+                       one roof over the cleaning service and the
+                       rent-ready property maintenance service, with
+                       links out to each, plus the candle site.
+                       Single-file HTML, no frameworks, no build step.
+  Plain words throughout. This site makes no claim that any new
+  company is formed or insured; it offers services and experience.
+====================================================================
+-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Potential Solutions | One Call Gets a House Rent-Ready</title>
+<meta name="description" content="Potential Solutions — one call gets a house rent-ready: cleaning, clean outs, and light property maintenance across the Piedmont Triad, North Carolina.">
+<style>
+  :root{
+    --ink:#1f2d2b;
+    --paper:#faf7f2;
+    --accent:#2f6f5e;
+    --accent-2:#e8a33d;
+    --muted:#6b7a77;
+    --card:#ffffff;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;}
+  a{color:var(--accent);text-decoration:none;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px;}
+  header{position:sticky;top:0;z-index:50;background:rgba(250,247,242,0.95);backdrop-filter:blur(6px);border-bottom:1px solid rgba(0,0,0,0.06);}
+  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1100px;margin:0 auto;}
+  .logo{font-weight:700;font-size:1.25rem;color:var(--accent);letter-spacing:0.5px;}
+  .logo span{color:var(--accent-2);}
+  nav ul{display:flex;gap:28px;list-style:none;}
+  nav ul li a{color:var(--ink);font-weight:500;font-size:0.95rem;}
+  nav ul li a:hover{color:var(--accent);}
+  .nav-cta{background:var(--accent);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;font-size:0.9rem;}
+  .nav-cta:hover{background:#255a4c;}
+  @media (max-width:760px){nav ul{display:none;}}
+  .hero{padding:64px 0 56px;background:linear-gradient(135deg,#e7f4ec,#fdf6e0);border-bottom:1px solid rgba(47,111,94,0.12);}
+  .eyebrow{color:var(--accent-2);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;font-size:0.8rem;margin-bottom:12px;display:block;}
+  h1{font-size:2.6rem;line-height:1.15;margin-bottom:18px;}
+  .hero p.lead{color:var(--muted);font-size:1.1rem;max-width:56ch;margin-bottom:28px;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;font-size:1rem;border:2px solid transparent;}
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-primary:hover{background:#255a4c;}
+  .btn-secondary{border-color:var(--accent);color:var(--accent);background:transparent;}
+  .btn-secondary:hover{background:var(--accent);color:#fff;}
+  section{padding:64px 0;}
+  .section-head{text-align:center;max-width:680px;margin:0 auto 40px;}
+  .section-head h2{font-size:2rem;margin-bottom:10px;}
+  .section-head p{color:var(--muted);}
+  .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+  .service-card{background:var(--card);border-radius:var(--radius);padding:28px;box-shadow:0 4px 16px rgba(31,45,43,0.06);border:1px solid rgba(0,0,0,0.05);border-top:4px solid var(--accent);}
+  .service-card h3{font-size:1.2rem;margin-bottom:8px;}
+  .service-card p{color:var(--muted);font-size:0.95rem;margin-bottom:16px;}
+  .service-card a.card-link{font-weight:700;}
+  .plain-band{background:var(--card);border-top:1px solid rgba(0,0,0,0.06);border-bottom:1px solid rgba(0,0,0,0.06);}
+  .plain-band p{max-width:70ch;margin:0 auto;text-align:center;color:var(--muted);}
+  .plain-band p strong{color:var(--ink);}
+  footer{background:var(--ink);color:rgba(255,255,255,0.75);padding:48px 0 28px;}
+  .footer-inner{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;margin-bottom:32px;}
+  @media (max-width:700px){.footer-inner{grid-template-columns:1fr;}}
+  footer h4{color:#fff;margin-bottom:14px;font-size:1rem;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:8px;font-size:0.9rem;}
+  footer ul li a{color:rgba(255,255,255,0.75);}
+  footer ul li a:hover{color:#fff;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:20px;text-align:center;font-size:0.8rem;color:rgba(255,255,255,0.5);}
+  .call-bar{display:none;}
+  @media (max-width:760px){
+    .call-bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid rgba(0,0,0,0.12);padding:10px 14px;box-shadow:0 -6px 18px rgba(31,45,43,0.12);}
+    .call-bar a{flex:1;text-align:center;padding:12px 8px;border-radius:999px;font-weight:700;font-size:0.95rem;}
+    .call-bar .cb-call{background:var(--accent);color:#fff;}
+    .call-bar .cb-quote{border:2px solid var(--accent);color:var(--accent);}
+    body{padding-bottom:64px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">Potential <span>Solutions</span></div>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="tel:+13368033688" class="nav-cta">Call (336) 803-3688</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Piedmont Triad, North Carolina</span>
+    <h1>One call gets a house rent-ready.</h1>
+    <p class="lead">Whatever a house needs before it lists or rents — cleaning, clean outs, and light property maintenance — one call, one point of contact, and the work gets lined up and done. Electrical needs are handled by a licensed electrician we work with, and other work that needs a licence, like plumbing, is referred to licensed local tradespeople who do that work under their own names.</p>
+    <div class="btn-row">
+      <a href="https://potential2.github.io/potential-maintenance/" class="btn btn-primary">Rent-Ready Maintenance</a>
+      <a href="https://potential2.github.io/triad-fresh-cleaning/" class="btn btn-secondary">Cleaning Service</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Under One Roof</span>
+      <h2>The services</h2>
+      <p>Two working services today, one way to reach them.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <h3>Cleaning</h3>
+        <p>Jennifer Superior Cleaning Service — homes, rentals, move-ins and move-outs, and small offices, run by Jen Laws herself. Thirty dollars an hour, two-hour minimum, sixty dollar minimum booking, and time after that in half-hour parts at fifteen dollars each. Quotes in person.</p>
+        <a class="card-link" href="https://potential2.github.io/triad-fresh-cleaning/">Visit the cleaning site</a>
+        <p style="margin-top:10px;">Cleaning: Jen at <a href="tel:+13369069960">(336) 906-9960</a></p>
+      </div>
+      <div class="service-card">
+        <h3>Property Maintenance</h3>
+        <p>The rent-ready service: clean outs, turnover work, lock changes, debris removal, and light maintenance and repairs — backed by years of running rental houses day in and day out. Quotes in person, scheduled by phone or email.</p>
+        <a class="card-link" href="https://potential2.github.io/potential-maintenance/">Visit the maintenance site</a>
+        <p style="margin-top:10px;">Maintenance: Michael at <a href="tel:+13368033688">(336) 803-3688</a></p>
+      </div>
+      <div class="service-card">
+        <h3>Candles</h3>
+        <p>Triad Wick and Wax — hand-poured candles, made here in the Triad.</p>
+        <a class="card-link" href="https://potential2.github.io/triad-wick-wax/">Visit the candle site</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="plain-band">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">About</span>
+      <h2>Experience you can check</h2>
+    </div>
+    <p><strong>Michael Long has run Potential Realty since 2010</strong> — the first rental bought in July 2009, sixteen rentals under management at its height, and the whole operation carried by hand: leasing, tenants, maintenance, contractors, bookkeeping, taxes, and the legal side. That record is what the maintenance service stands on.</p>
+    <p style="margin-top:16px;">Software and application development also sits under this roof. It is on the back burner while the service work grows, and it is not what this page is selling.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <div class="logo" style="color:#fff;">Potential <span>Solutions</span></div>
+      <p style="margin-top:12px;font-size:0.9rem;color:rgba(255,255,255,0.6);max-width:34ch;">One call gets a house rent-ready. Piedmont Triad, North Carolina.</p>
+    </div>
+    <div>
+      <h4>Services</h4>
+      <ul>
+        <li><a href="https://potential2.github.io/triad-fresh-cleaning/">Cleaning</a></li>
+        <li><a href="https://potential2.github.io/potential-maintenance/">Property Maintenance</a></li>
+        <li><a href="https://potential2.github.io/triad-wick-wax/">Candles</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+13369069960">Jen, cleaning: (336) 906-9960</a></li>
+        <li><a href="tel:+13368033688">Michael, maintenance: (336) 803-3688</a></li>
+        <li><a href="mailto:potentialrealty2@gmail.com">potentialrealty2@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Potential Solutions.</div>
+</footer>
+
+<div class="call-bar">
+  <a class="cb-call" href="tel:+13368033688">Call Michael</a>
+  <a class="cb-quote" href="tel:+13369069960">Call Jen</a>
+</div>
+
+</body>
+</html>
